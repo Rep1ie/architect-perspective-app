@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Интерактивное построение двухточечной перспективы методом архитектора">
+    <title>Перспектива — Метод архитектора</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header id="appHeader">
+        <div class="header-left">
+            <h1>📐 Перспектива</h1>
+            <span class="header-subtitle">Метод архитектора</span>
+        </div>
+        <div class="header-actions">
+            <button id="standardBtn" class="header-btn" title="Стандартные параметры">📏 Стандарт</button>
+            <button id="saveBtn" class="header-btn" title="Сохранить проект (JSON)">💾 Сохранить</button>
+            <button id="loadBtn" class="header-btn" title="Загрузить проект">📂 Загрузить</button>
+            <button id="exportPng" class="header-btn" title="Экспорт перспективы в PNG">🖼 PNG</button>
+            <button id="themeBtn" class="header-btn" title="Переключить тему">🌙 Тема</button>
+        </div>
+    </header>
+
+    <main id="appMain">
+        <aside id="sidebar">
+            <section id="toolbar"></section>
+
+            <section id="primitivesSection">
+                <h3>🧱 Примитивы</h3>
+                <div class="primitives-group">
+                    <button id="addCube" class="prim-btn" title="Добавить куб">◻ Куб</button>
+                    <button id="addLShape" class="prim-btn" title="Добавить Г-форму">⌐ Г-форма</button>
+                    <button id="addRoof" class="prim-btn" title="Добавить дом с крышей">⌂ Крыша</button>
+                </div>
+                <button id="clearAll" class="prim-btn danger">🗑 Очистить всё</button>
+            </section>
+
+            <section id="settings"></section>
+            <section id="layers"></section>
+
+            <section class="shortcuts-info">
+                <h3>⌨ Горячие клавиши</h3>
+                <div class="shortcut"><kbd>V</kbd> Выбор</div>
+                <div class="shortcut"><kbd>D</kbd> Рисование</div>
+                <div class="shortcut"><kbd>X</kbd> Удаление</div>
+                <div class="shortcut"><kbd>Esc</kbd> Сброс</div>
+                <div class="shortcut"><kbd>Del</kbd> Удалить точку</div>
+                <div class="shortcut"><kbd>Ctrl+Z</kbd> Отмена</div>
+                <div class="shortcut"><kbd>Ctrl+Y</kbd> Повтор</div>
+                <div class="shortcut"><kbd>Alt+Drag</kbd> Навигация</div>
+                <div class="shortcut"><kbd>Scroll</kbd> Масштаб</div>
+                <div class="shortcut"><kbd>Shift</kbd> Полклетки</div>
+            </section>
+        </aside>
+
+        <div id="viewports">
+            <div class="viewport-row">
+                <div class="viewport-cell" id="planCell">
+                    <canvas id="planCanvas"></canvas>
+                </div>
+                <div class="viewport-cell" id="frontCell">
+                    <canvas id="frontCanvas"></canvas>
+                </div>
+            </div>
+            <div class="viewport-row viewport-row-main">
+                <div class="viewport-cell" id="perspCell">
+                    <canvas id="perspCanvas"></canvas>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
